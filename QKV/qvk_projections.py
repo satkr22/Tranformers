@@ -1,0 +1,36 @@
+import torch
+import torch.nn as nn
+
+
+class QKVProjections(nn.Module):
+    
+    def __init__(
+        self,
+        d_model: int,
+        d_k: int,
+        d_v: int
+    ) -> None:
+        
+        super().__init__()
+        self.d_model = d_model
+        self.d_k = d_k
+        self.d_v = d_v
+        
+        # create W_Q, W_K and W_V as trainable parameters space
+        self.W_Q = nn.Parameter(torch.zeros(d_model, d_k))
+        self.W_K = nn.Parameter(torch.zeros(d_model, d_k))
+        self.W_V = nn.Parameter(torch.zeros(d_model, d_v))
+        
+        # initialize parameters
+        self.reset_parameters()
+    
+    def reset_parameters(self):
+        nn.init.xavier_uniform_(self.W_Q)
+        nn.init.xavier_uniform_(self.W_K)
+        nn.init.xavier_uniform_(self.W_V)
+        
+    
+         
+         
+        
+        
