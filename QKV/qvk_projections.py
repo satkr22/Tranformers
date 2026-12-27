@@ -24,13 +24,21 @@ class QKVProjections(nn.Module):
         # initialize parameters
         self.reset_parameters()
     
-    def reset_parameters(self):
+    def reset_parameters(self) -> None:
         nn.init.xavier_uniform_(self.W_Q)
         nn.init.xavier_uniform_(self.W_K)
         nn.init.xavier_uniform_(self.W_V)
         
-    
+    def forward(
+        self,
+        x: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
          
-         
+        #  calculate Q, K, V
+        Q = x @ self.W_Q
+        K = x @ self.W_K
+        V = x @ self.W_V
+        
+        return (Q, K, V)
         
         
