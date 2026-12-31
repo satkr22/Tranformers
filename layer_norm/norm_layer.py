@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-import math
 
 
 class LayerNormalization(nn.Module):
@@ -38,7 +37,7 @@ class LayerNormalization(nn.Module):
         centered = (x - mean) 
         normalized = centered * torch.rsqrt(var + self.eps)
 
-        # apply learnable scale and shift
+        # apply learnable scale(gamma) and shift(beta)
         output = (normalized * self.gamma) + self.beta
         
         return output
