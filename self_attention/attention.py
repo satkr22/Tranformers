@@ -29,7 +29,8 @@ class ScaledDotProductAttention(nn.Module):
         self,
         Q: torch.Tensor,
         K: torch.Tensor,
-        V: torch.Tensor
+        V: torch.Tensor,
+        is_causal: bool = False
     ) -> tuple[torch.Tensor, torch.Tensor]:
         
         # Q: (B, T, d_k)
@@ -42,6 +43,18 @@ class ScaledDotProductAttention(nn.Module):
         # apply scaling
         scaled_scores = scores / math.sqrt(Q.shape[-1])
         
+        # for casual attention (decoder only model)
+        if is_causal:
+            # construct boolean casual mask
+            casual_mask = torch.triu(
+                torch.ones(
+                    scaled_scores.shape[-2], scaled_scores.shape[-2], dtype=torch.bool, device=scores.device
+                ),
+                diagonal=1
+            )
+            
+            scaled_scores = scaled_scores.masked_fill(casual_mask, float("-inf"))
+            
         # apply stable softmax (attention weights)
         A = stable_softmax(scaled_scores, dim=-1)
         

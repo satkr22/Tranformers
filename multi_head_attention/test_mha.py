@@ -1,6 +1,6 @@
 import torch
 
-from multi_head_attention.multi_h_attention import MultiHeadSelfAttention
+from multi_head_attention.mha import MultiHeadSelfAttention
 
 mha = MultiHeadSelfAttention(
     d_model=512,
