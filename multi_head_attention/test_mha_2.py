@@ -15,6 +15,7 @@ H = 8
 model = MultiHeadSelfAttention(
     d_model=D,
     num_heads=H,
+    dropout_p=0.2,
     is_causal=True
 ).to(device)
 

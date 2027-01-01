@@ -11,7 +11,8 @@ class MultiHeadSelfAttention(nn.Module):
         self,
         d_model: int,
         num_heads: int,
-        is_causal: bool = False
+        dropout_p: float = 0.1,
+        is_causal: bool = False,
     ) -> None:
         
         super().__init__()
@@ -19,6 +20,7 @@ class MultiHeadSelfAttention(nn.Module):
         self.d_model = d_model
         self.num_heads = num_heads
         self.head_dim = d_model // num_heads
+        self.dropout_p = dropout_p
         self.is_causal = is_causal
         
         # initialize W_Q, W_K, W_V, W_O as trainable parameters space
@@ -29,7 +31,7 @@ class MultiHeadSelfAttention(nn.Module):
         )
         
         # initialize self attention
-        self.attention = ScaledDotProductAttention()
+        self.attention = ScaledDotProductAttention(dropout_p=self.dropout_p)
         
     def split_heads(
         self,

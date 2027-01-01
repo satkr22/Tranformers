@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 import math
 
+from dropout.dout import Dropout
+
 def stable_softmax(
     x: torch.Tensor,
     dim: int = -1
@@ -22,8 +24,15 @@ def stable_softmax(
 
 class ScaledDotProductAttention(nn.Module):
     
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        dropout_p: float = 0.1
+    ) -> None:
+        
         super().__init__()
+        
+        self.dropout_p = dropout_p
+        self.attention_dropout = Dropout(self.dropout_p)
         
     def forward(
         self,
@@ -58,8 +67,10 @@ class ScaledDotProductAttention(nn.Module):
         # apply stable softmax (attention weights)
         A = stable_softmax(scaled_scores, dim=-1)
         
+        A_dropped = self.attention_dropout(A)
+        
         # aggregate values
-        Z = A @ V
+        Z = A_dropped @ V
         
         return (Z, A)
         
